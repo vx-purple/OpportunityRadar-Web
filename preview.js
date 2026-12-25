@@ -4,6 +4,18 @@ const search=document.getElementById('search'),kind=document.getElementById('kin
 const sort=document.getElementById('sort'),savedOnly=document.getElementById('saved-only'),count=document.getElementById('result-count');
 let saved=new Set();
 try{const stored=JSON.parse(localStorage.getItem('radar-demo-saved')||'[]');if(Array.isArray(stored))saved=new Set(stored.filter(x=>typeof x==='string'));}catch{}
+const details=document.getElementById('opportunity-detail');
+const descriptions=['Illustrative research funding for clean energy technologies and demonstration projects.','Illustrative procurement notice for renovation and maintenance of public facilities.','Illustrative funding program for healthcare access and innovation in rural communities.','Illustrative historical award for modernization of federal information systems. This is not an open solicitation.','Illustrative procurement notice for transportation planning and engineering services.'];
+function openDetail(x){
+ if(!details)return;
+ details.querySelector('h3').textContent=x.title;
+ details.querySelector('.detail-meta').textContent=x.kind+' · '+x.industry;
+ details.querySelector('.detail-description').textContent=descriptions[samples.indexOf(x)];
+ details.querySelector('.detail-source').textContent=x.source;
+ details.querySelector('.detail-score').textContent=x.score+' / 100 (illustrative)';
+ details.showModal();
+}
+details?.querySelector('.close-detail').addEventListener('click',()=>details.close());
 function render(){
  const q=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
  const rows=samples.filter(x=>(!kind.value||x.kind===kind.value)&&(!savedOnly?.checked||saved.has(x.title))&&q.every(t=>[x.title,x.kind,x.industry,x.source].join(' ').toLowerCase().includes(t)));
@@ -13,8 +25,8 @@ function render(){
  if(!rows.length){const p=document.createElement('p');p.textContent='No matching demo opportunities. Try changing your filters.';results.append(p);return;}
  for(const x of rows){
  const row=document.createElement('article');row.className='result';
- const info=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small'),score=document.createElement('span'),actions=document.createElement('div'),save=document.createElement('button');
- title.textContent=x.title;meta.textContent=x.kind+' · '+x.industry+' · '+x.source;
+ const info=document.createElement('div'),title=document.createElement('button'),meta=document.createElement('small'),score=document.createElement('span'),actions=document.createElement('div'),save=document.createElement('button');
+ title.type='button';title.className='detail-trigger';title.textContent=x.title;title.addEventListener('click',()=>openDetail(x));meta.textContent=x.kind+' · '+x.industry+' · '+x.source;
  score.className='score';score.textContent=x.score+' / 100';score.title='Illustrative priority score';
  actions.className='result-actions';save.type='button';save.className='save-button';
  const sync=()=>{save.textContent=saved.has(x.title)?'Saved':'Save';save.setAttribute('aria-pressed',String(saved.has(x.title)));save.setAttribute('aria-label','Bookmark '+x.title);};
