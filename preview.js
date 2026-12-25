@@ -35,3 +35,13 @@ function render(){
  }
 }
 search.addEventListener('input',render);kind.addEventListener('change',render);sort?.addEventListener('change',render);savedOnly?.addEventListener('change',render);render();
+
+document.querySelectorAll('[data-demo-query]').forEach(link=>{
+ link.addEventListener('click',()=>{
+  search.value=link.dataset.demoQuery;
+  kind.value=link.dataset.demoKind||'';
+  if(savedOnly)savedOnly.checked=false;
+  if(sort)sort.value='score';
+  render();
+ });
+});
