@@ -3,178 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore how OpportunityRadar brings public grants and government award history into one searchable workspace.">
-  <meta property="og:title" content="OpportunityRadar — Find the signal">
-  <meta property="og:description" content="Explore a free demo for finding, comparing, and saving public opportunity records.">
+  <meta name="description" content="Search public opportunity notices, build a shortlist, and find the official source with OpportunityRadar. Start with the Free plan.">
+  <meta property="og:title" content="OpportunityRadar | Find the signal">
+  <meta property="og:description" content="One workspace for public opportunity discovery and research.">
   <meta property="og:site_name" content="OpportunityRadar">
-  <meta name="theme-color" content="#08111e">
+  <meta name="theme-color" content="#091321">
   <meta name="referrer" content="no-referrer">
   <title>OpportunityRadar | Find the signal</title>
   <link rel="icon" type="image/svg+xml" href="assets/radar-mark.svg">
   <link rel="stylesheet" href="styles.css">
-  <script src="preview.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="shell">
-    <a class="brand" href="./"><img src="assets/radar-mark.svg" width="40" height="40" alt="">Opportunity<span>Radar</span></a>
+  <header class="shell site-header">
+    <a class="brand" href="./" aria-label="OpportunityRadar home"><img src="assets/radar-mark.svg" width="40" height="40" alt="">Opportunity<span>Radar</span></a>
     <nav aria-label="Main navigation">
-      <a href="#preview">Demo</a>
+      <a href="#sources">Coverage</a>
       <a href="#features">How it works</a>
-      <a href="#sources">Sources</a>
-      <a href="#plans">Pricing</a>
-      <a href="#faq">FAQ</a>
+      <a href="#plans">Plans</a>
     </nav>
+    <!-- radar:sign-in -->
   </header>
-  <main class="shell" id="content" tabindex="-1">
+
+  <main id="content" class="shell" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow"><span class="dot"></span> Public opportunity discovery</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Public opportunity discovery</p>
         <h1 id="hero-title">Find the signal.<br><em>Seize the opportunity.</em></h1>
-        <p class="lead">Find public grants and research past government awards in one place. Filter by what matters, save promising records, and verify the details at the original source.</p>
+        <p class="lead">Search public notices in one workspace. Compare the details, save what matters, and follow each record back to its official source.</p>
         <div class="hero-actions">
-          <a class="button" href="#preview">Try the interactive demo</a>
-          <a class="button secondary" href="#sources">Explore data sources</a>
+          <!-- radar:workspace -->
+          <a class="button secondary" href="#sources">Explore coverage</a>
         </div>
-        <p class="small">Product preview · No account required</p>
       </div>
-      <aside class="hero-product" aria-label="Example grant record">
-        <div class="dash-head"><strong>Opportunity overview</strong><span class="tag">Sample record</span></div>
-        <p class="record-type">Grant</p>
-        <p class="hero-record-title">Clean energy research funding</p>
-        <p>Funding for clean energy research and demonstration projects.</p>
-        <dl class="record-facts">
-          <div><dt>Geography</dt><dd>Nationwide</dd></div>
-          <div><dt>Example deadline</dt><dd><time datetime="2027-03-18">Mar 18, 2027</time></dd></div>
-          <div><dt>Source example</dt><dd>Grants.gov</dd></div>
-        </dl>
-      </aside>
-    </section>
-
-    <section id="preview" aria-labelledby="preview-title">
-      <h2 id="preview-title">Find a record worth a closer look</h2>
-      <p>Try a search, compare key details, and bookmark an example. All demo records and dates are fictional.</p>
-      <div class="dashboard">
-        <div class="demo-shortcuts" role="group" aria-label="Example searches">
-          <button type="button" class="save-button" data-demo-kind="Grant" aria-pressed="false">Find a grant</button>
-          <button type="button" class="save-button" data-demo-kind="Contract" aria-pressed="false">Explore sample bids</button>
-          <button type="button" class="save-button" data-demo-kind="Award history" aria-pressed="false">Research past awards</button>
-        </div>
-        <div class="filters">
-          <label>Search records<input id="search" type="search" placeholder="Try energy, Wisconsin, or technology"></label>
-          <label>Record type<select id="kind"><option value="">All records</option><option>Grant</option><option>Contract</option><option>Award history</option></select></label>
-        </div>
-        <div class="feed-toolbar">
-          <span id="result-count" role="status" aria-atomic="true"></span>
-          <label class="saved-toggle"><input type="checkbox" id="saved-only"> Bookmarked only</label>
-          <label>Sort<select id="sort"><option value="default">Demo order</option><option value="title">Title A–Z</option></select></label>
-          <button type="button" id="reset-demo" class="save-button">Reset filters</button>
-        </div>
-        <div id="results" aria-label="Sample records"></div>
-        <p id="demo-storage-status" role="status" class="demo-note"></p>
-        <p class="demo-note">Demo bookmarks are stored in this browser.</p>
-        <noscript><p>Enable JavaScript to use the interactive demo.</p></noscript>
+      <div class="hero-radar" aria-hidden="true">
+        <img src="assets/radar-mark.svg" width="240" height="240" alt="">
       </div>
     </section>
 
-    <section id="features" aria-labelledby="features-title">
-      <h2 id="features-title">From search to shortlist</h2>
-      <div class="cards workflow">
-        <article><h3>Search across sources</h3><p>Filter records by what you’re looking for. Find grants for a project or use award history to see what agencies have funded.</p></article>
-        <article><h3>Compare the details</h3><p>See the source, geography, and relevant dates in a consistent layout so you can decide what to read first.</p></article>
-        <article><h3>Save and verify</h3><p>Bookmark records to revisit. Check eligibility, deadlines, and submission instructions at the original publisher.</p></article>
+    <section id="sources" aria-labelledby="coverage-title">
+      <div class="section-intro">
+        <h2 id="coverage-title">Coverage</h2>
+        <p>What you can research today and where we’re expanding. Listings and geographic coverage vary by source.</p>
+      </div>
+      <div class="coverage-grid">
+        <section class="panel coverage-group" aria-labelledby="initial-coverage-title">
+          <h3 id="initial-coverage-title">Initial coverage</h3>
+          <dl class="coverage-list">
+            <div><dt>Grants</dt><dd>Federal funding notices from Grants.gov.</dd></div>
+            <div><dt>Award history</dt><dd>Past federal spending and recipient research from USAspending.</dd></div>
+          </dl>
+        </section>
+        <section class="panel coverage-group" aria-labelledby="expanding-coverage-title">
+          <h3 id="expanding-coverage-title">Limited rollout</h3>
+          <p>Availability depends on which sources are enabled in your workspace.</p>
+          <dl class="coverage-list">
+            <div><dt>Education</dt><dd>Scholarships and fellowships from selected sources.</dd></div>
+            <div><dt>Government auctions</dt><dd>Surplus lots from participating public agencies.</dd></div>
+            <div><dt>Government property and land</dt><dd>Surplus real estate listings from selected agencies.</dd></div>
+          </dl>
+        </section>
+        <section class="panel coverage-group" aria-labelledby="review-coverage-title">
+          <h3 id="review-coverage-title">In development</h3>
+          <dl class="coverage-list">
+            <div><dt>Foreclosures</dt><dd>County sheriff sale notices. The Wisconsin pilot is still in private validation.</dd></div>
+            <div><dt>Contract notices</dt><dd>Planned solicitation coverage from SAM.gov.</dd></div>
+            <div><dt>Permits</dt><dd>Municipal and county permit sources under review.</dd></div>
+          </dl>
+        </section>
       </div>
     </section>
 
-    <section id="sources" aria-labelledby="sources-title">
-      <h2 id="sources-title">What each source helps you find</h2>
-      <p>OpportunityRadar is in prelaunch. The demo uses fictional records to show how each type would appear.</p>
-      <div class="cards source-cards">
-        <article><p class="record-type">Initial focus · Grants</p><h3>Grants.gov</h3><p>Find federal funding notices and review who can apply and when applications are due.</p><a class="story-link" href="https://www.grants.gov/">Visit Grants.gov</a></article>
-        <article id="market"><p class="record-type">Initial focus · Award history</p><h3>USAspending</h3><p>Research past awards to see which agencies spent money, who received it, and what they funded.</p><a class="story-link" href="https://www.usaspending.gov/">Visit USAspending</a></article>
-        <article><p class="record-type">Planned · Contract notices</p><h3>SAM.gov</h3><p>Explore a sample bid in the demo. Live solicitation coverage is planned.</p><a class="story-link" href="https://sam.gov/">Visit SAM.gov</a></article>
+    <section id="features" aria-labelledby="workflow-title">
+      <div class="section-intro">
+        <h2 id="workflow-title">From search to shortlist</h2>
+      </div>
+      <div class="feature-grid">
+        <article><h3>Find relevant records</h3><p>Filter the catalog by source, location, and deadline to narrow your search.</p></article>
+        <article><h3>Compare key details</h3><p>See the agency, dates, and geography together so you can decide what to open first.</p></article>
+        <article><h3>Save and follow up</h3><p>Bookmark promising records, save searches you’ll run again, and confirm the details with the publisher.</p></article>
       </div>
     </section>
 
     <section id="plans" aria-labelledby="plans-title">
-      <h2 id="plans-title">Proposed launch pricing</h2>
-      <p>Compare the planned monthly memberships. The demo is free to explore today.</p>
-      <div class="cards pricing-cards">
-        <article>
+      <div class="section-intro">
+        <h2 id="plans-title">Start with Free</h2>
+        <p>Search the catalog and build a shortlist. Paid plans and prices shown below are proposed.</p>
+      </div>
+      <div class="plan-grid">
+        <article class="panel plan featured">
           <h3>Free</h3>
-          <div class="price">$0 <small>/ month</small></div>
-          <p>For occasional discovery and early research.</p>
-          <ul>
-            <li>Basic opportunity search</li>
-            <li>3 saved searches</li>
-            <li>25 bookmarks</li>
-          </ul>
-          <a class="button secondary" href="#preview">Try the free demo</a>
+          <p class="price">$0 <span>/ month</span></p>
+          <ul><li>Opportunity search</li><li>3 saved searches</li><li>25 bookmarks</li></ul>
+          <!-- radar:free-account -->
         </article>
-        <article class="featured">
+        <article class="panel plan">
           <h3>Professional</h3>
-          <div class="price">$9.99 <small>/ month</small></div>
-          <p>For independent professionals and active opportunity seekers.</p>
-          <ul>
-            <li>20 saved searches</li>
-            <li>500 bookmarks</li>
-            <li>Planned email digests</li>
-            <li>Market summaries and exports</li>
-          </ul>
-          <a class="button" href="#compare" data-open-comparison>Compare features</a>
+          <p class="price">$9.99 <span>/ month</span></p>
+          <ul><li>20 saved searches</li><li>500 bookmarks</li><li>Market summaries and exports</li></ul>
         </article>
-        <article>
+        <article class="panel plan">
           <h3>Business</h3>
-          <div class="price">$19.99 <small>/ month</small></div>
-          <p>For businesses with larger research workflows.</p>
-          <ul>
-            <li>100 saved searches</li>
-            <li>2,000 bookmarks</li>
-            <li>Professional research features</li>
-          </ul>
-          <a class="button secondary" href="#compare" data-open-comparison>Compare features</a>
+          <p class="price">$19.99 <span>/ month</span></p>
+          <ul><li>100 saved searches</li><li>2,000 bookmarks</li><li>Professional research features</li></ul>
         </article>
       </div>
-      <details id="compare" class="comparison">
-        <summary>Compare all planned features</summary>
-        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Membership comparison">
-          <table>
-            <caption class="visually-hidden">Proposed monthly membership features and limits</caption>
-            <thead>
-              <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Professional</th><th scope="col">Business</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Monthly price</th><td>$0</td><td>$9.99</td><td>$19.99</td></tr>
-              <tr><th scope="row">Opportunity search</th><td>Included</td><td>Included</td><td>Included</td></tr>
-              <tr><th scope="row">Saved searches</th><td>3</td><td>20</td><td>100</td></tr>
-              <tr><th scope="row">Bookmarks</th><td>25</td><td>500</td><td>2,000</td></tr>
-              <tr><th scope="row">Market intelligence</th><td>—</td><td>Included</td><td>Included</td></tr>
-              <tr><th scope="row">Data exports</th><td>—</td><td>Included</td><td>Included</td></tr>
-              <tr><th scope="row">Email digests</th><td>—</td><td>Planned</td><td>Planned</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-    </section>
-
-    <section id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently asked questions</h2>
-      <details><summary>Can I use OpportunityRadar today?</summary><p>You can try the free interactive demo now. Customer registration and paid memberships are planned for launch.</p></details>
-      <details><summary>What is the difference between a notice and an award?</summary><p>A notice describes an opportunity you may be able to apply or bid for. Award history describes past spending and helps you research a market.</p></details>
-      <details><summary>How do I confirm a deadline or eligibility?</summary><p>Use the original publisher’s notice as the authority for deadlines, eligibility, and application instructions.</p></details>
     </section>
   </main>
 
-  <footer class="shell">
-    <a class="brand footer-brand" href="./"><img src="assets/radar-mark.svg" width="32" height="32" alt="">Opportunity<span>Radar</span></a>
-    <span>Independent product preview · No government affiliation</span>
+  <footer class="shell site-footer">
+    <a class="brand" href="./" aria-label="OpportunityRadar home"><img src="assets/radar-mark.svg" width="32" height="32" alt="">Opportunity<span>Radar</span></a>
+    <p>Independent service. Confirm deadlines and eligibility with the original publisher.</p>
   </footer>
-
-  <dialog id="opportunity-detail" aria-labelledby="detail-title">
-    <div class="dash-head"><span class="tag">Fictional sample</span><button type="button" class="close-detail" autofocus>Close</button></div>
-    <h2 id="detail-title"></h2>
-    <p class="detail-description"></p>
-    <dl class="record-facts" id="detail-facts"></dl>
-  </dialog>
 </body>
 </html>
